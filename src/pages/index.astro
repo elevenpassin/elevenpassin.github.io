@@ -1,0 +1,19 @@
+---
+import Nav from "../components/Nav.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout styles={["/styles/page/style.css", "/styles/page/nav.css", "/styles/index.css"]}>
+  <section class="jumbotron about-me">
+    <a href="/" class="home-btn">
+      <h1 id="alice-kile">Alice Kile</h1>
+    </a>
+    <Nav home />
+    <p>
+      I’m a full stack developer with experience in ecommerce and design systems. I believe in a strong cohesion of Business, User Experience, Technology for success!<br /><br />
+
+      Topics I find interesting include: <a href="https://www.fsf.org/about/what-is-free-software">free software</a>, web, ux design, design systems, linux, nodejs, react, p2p, fediverse, accessibility, c, c++, javascript, html, css.<br /><br />
+    </p>
+    <p>Find my resume <a href="/docs/resume.pdf">here</a></p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import PostList from "../../components/PostList.astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { getPosts } from "../../lib/posts.js";
+
+const posts = await getPosts();
+---
+
+<PageLayout title="Archive" styles={["/styles/postslist.css"]}>
+  <section class="page-section">
+    <h1 id="archive">Archive</h1>
+    <PostList posts={posts} />
+  </section>
+</PageLayout>

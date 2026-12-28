@@ -118,3 +118,4 @@ dist
 
 # Eleventy
 _site/
+.astro/

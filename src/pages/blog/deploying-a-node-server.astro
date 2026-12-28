@@ -1,0 +1,21 @@
+---
+const destination = "/blog/2025/dec/deploying-a-node-server/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Deploying a Node Server on a bare metal VPS</title>
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <script define:vars={{ destination }}>
+      window.location.replace(destination + window.location.search + window.location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=${destination}`} />
+    </noscript>
+  </head>
+  <body>
+    <a href={destination}>Deploying a Node Server on a bare metal VPS</a>
+  </body>
+</html>

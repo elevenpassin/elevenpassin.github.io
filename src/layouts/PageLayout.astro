@@ -1,0 +1,15 @@
+---
+import Nav from "../components/Nav.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+const { title, styles = [] } = Astro.props;
+---
+
+<BaseLayout title={title} styles={["/styles/page/style.css", "/styles/page/nav.css", ...styles]}>
+  <Nav />
+  <main>
+    <section class="page-section">
+      <slot />
+    </section>
+  </main>
+</BaseLayout>

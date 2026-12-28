@@ -1,0 +1,13 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import { getPosts, postTags, tagPath } from "../../lib/posts.js";
+
+const tags = postTags(await getPosts());
+---
+
+<PageLayout title="Tags">
+  <h1 id="tags">Tags</h1>
+  <ul>
+    {tags.map((tag) => <li><a href={tagPath(tag)} class="post-tag">{tag}</a></li>)}
+  </ul>
+</PageLayout>
