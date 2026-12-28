@@ -11,6 +11,7 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@sindresorhus/slugify": "^2.2.1",
     "astro": "^7.5.4",
+    "parse-srcset": "^1.0.2",
     "parse5": "^8.0.0",
     "prismjs": "^1.30.0"
   },

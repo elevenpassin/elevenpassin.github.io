@@ -1,8 +1,18 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { render } from "astro:content";
 import { parseFragment, serialize } from "parse5";
+import parseSrcset from "parse-srcset";
 import { getPosts, postPath } from "../../lib/posts.js";
 import { escapeXml } from "../../lib/xml.js";
+
+function absoluteSrcset(value, base) {
+  return parseSrcset(value).map(({ url, w: width, h: height, d: density }) => [
+    new URL(url, base).href,
+    width === undefined ? null : `${width}w`,
+    height === undefined ? null : `${height}h`,
+    density === undefined ? null : `${density}x`,
+  ].filter(Boolean).join(" ")).join(", ");
+}
 
 function absoluteLinks(html, base) {
   const fragment = parseFragment(html);
@@ -11,6 +21,8 @@ function absoluteLinks(html, base) {
     for (const attribute of node.attrs ?? []) {
       if (attribute.name === "href" || attribute.name === "src") {
         attribute.value = new URL(attribute.value, base).href;
+      } else if (attribute.name === "srcset") {
+        attribute.value = absoluteSrcset(attribute.value, base);
       }
     }
 
@@ -27,6 +39,7 @@ function atomDate(date) {
 
 export async function GET({ site }) {
   const posts = (await getPosts({ includeDrafts: false })).slice(0, 10);
+  // Rendering through Astro resolves optimized images in Markdown content.
   const container = await AstroContainer.create();
   const entries = await Promise.all(posts.map(async (post) => {
     const url = new URL(postPath(post), site);

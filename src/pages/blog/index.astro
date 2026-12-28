@@ -7,8 +7,6 @@ const posts = await getPosts();
 ---
 
 <PageLayout title="Archive" styles={["/styles/postslist.css"]}>
-  <section class="page-section">
-    <h1 id="archive">Archive</h1>
-    <PostList posts={posts} />
-  </section>
+  <h1 id="archive">Archive</h1>
+  <PostList posts={posts} />
 </PageLayout>

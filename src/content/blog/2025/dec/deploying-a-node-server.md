@@ -22,7 +22,7 @@ For a personal project I was working on, I wanted to deploy a nodejs server dire
     - [Run the setup script with sudo](#run-the-setup-script-with-sudo)
     - [Install Node.js](#install-node-js)
     - [Verify that node is installed](#verify-that-node-is-installed)
-  - [Setting up NPM / Yarn](#setting-up-npm-yarn)
+    - [Setting up NPM / Yarn](#setting-up-npm-yarn)
     - [Installing build-essential package](#installing-build-essential-package)
     - [Setting up Yarn (optional)](#setting-up-yarn-optional)
   - [Copying over the server code](#copying-over-the-server-code)

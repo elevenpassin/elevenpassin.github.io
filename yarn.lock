@@ -1864,6 +1864,7 @@ __metadata:
     "@sindresorhus/slugify": "npm:^2.2.1"
     astro: "npm:^7.5.4"
     darkreader: "npm:^4.9.105"
+    parse-srcset: "npm:^1.0.2"
     parse5: "npm:^8.0.0"
     prismjs: "npm:^1.30.0"
   languageName: unknown
@@ -3821,6 +3822,13 @@ __metadata:
     unist-util-visit-children: "npm:^3.0.0"
     vfile: "npm:^6.0.0"
   checksum: 10c0/4232a464f98c41c6680575c54bc2c9b21ac4b82a1f796a871bfef5efa6eddaab9bccf734b08cde6b0a5504ef46a0a14041ddd0bc5d9cc70f73a507f93f610596
+  languageName: node
+  linkType: hard
+
+"parse-srcset@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "parse-srcset@npm:1.0.2"
+  checksum: 10c0/2f268e3d110d4c53d06ed2a8e8ee61a7da0cee13bf150819a6da066a8ca9b8d15b5600d6e6cae8be940e2edc50ee7c1e1052934d6ec858324065ecef848f0497
   languageName: node
   linkType: hard
 

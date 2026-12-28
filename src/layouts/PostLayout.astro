@@ -15,12 +15,14 @@ const { title, date, tags } = post.data;
       <b>Published Date:</b>
       <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
     </li>
-    <li>
-      <b>Tags:</b>{" "}
-      {tags.map((tag, index) => (
-        <>{index > 0 && ", "}<a href={tagPath(tag)} class="post-tag">{tag}</a></>
-      ))}
-    </li>
+    {tags.length > 0 && (
+      <li>
+        <b>Tags:</b>{" "}
+        {tags.map((tag, index) => (
+          <>{index > 0 && ", "}<a href={tagPath(tag)} class="post-tag">{tag}</a></>
+        ))}
+      </li>
+    )}
   </ul>
   <slot />
   {(previousPost || nextPost) && (

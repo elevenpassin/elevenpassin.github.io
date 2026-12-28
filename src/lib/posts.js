@@ -25,11 +25,26 @@ export function postPath(post) {
 }
 
 export function tagPath(tag) {
-  return `/tags/${contentSlug(tag)}/`;
+  const slug = contentSlug(tag);
+  if (!slug) {
+    throw new Error(`Tag ${JSON.stringify(tag)} must contain a character that can form a URL slug.`);
+  }
+  return `/tags/${slug}/`;
 }
 
 export function postTags(posts) {
-  return [...new Set(posts.toReversed().flatMap((post) => post.data.tags))];
+  const tagsByPath = new Map();
+
+  for (const tag of posts.toReversed().flatMap((post) => post.data.tags)) {
+    const path = tagPath(tag);
+    const existing = tagsByPath.get(path);
+    if (existing !== undefined && existing !== tag) {
+      throw new Error(`Tags ${JSON.stringify(existing)} and ${JSON.stringify(tag)} both use ${path}. Use a single spelling or rename one tag.`);
+    }
+    tagsByPath.set(path, tag);
+  }
+
+  return [...tagsByPath.values()];
 }
 
 export function dateAttribute(date) {

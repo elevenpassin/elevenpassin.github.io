@@ -15,7 +15,7 @@ export function preservePostMarkup() {
     const headingIds = new Set();
 
     function visit(node) {
-      if (/^h[1-6]$/.test(node.tagName)) {
+      if (node.type === "element" && /^h[1-6]$/.test(node.tagName)) {
         const base = contentSlug(textContent(node));
         if (base && !node.properties.id) {
           let id = base;
@@ -29,7 +29,7 @@ export function preservePostMarkup() {
         }
       }
 
-      if (node.tagName === "pre") {
+      if (node.type === "element" && node.tagName === "pre") {
         node.properties.tabIndex = 0;
       }
 

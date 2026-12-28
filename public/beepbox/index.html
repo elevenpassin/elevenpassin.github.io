@@ -32,23 +32,18 @@
 			align-content: center;
 		}
 
-		#beepboxEditorContainer {
-			min-height: 645px;
-			overflow: auto;
-			background: var(--editor-background, black);
-			width: 100%;
-			max-width: 700px;
-			padding-left: 30px;
-			padding-right: 30px;
-		}
-
+		#beepboxEditorContainer,
 		#text-content {
 			overflow: auto;
 			background: var(--editor-background, black);
+			box-sizing: border-box;
 			width: 100%;
-			max-width: 700px;
-			padding-left: 30px;
-			padding-right: 30px;
+			max-width: 760px;
+			padding-inline: clamp(0px, (100% - 700px) / 2, 30px);
+		}
+
+		#beepboxEditorContainer {
+			min-height: 645px;
 		}
 
 		h1 {
