@@ -1,8 +1,12 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
+import ActionLink from "../components/ActionLink.astro";
+import PageHeading from "../components/PageHeading.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<PageLayout title="Content not found">
-  <h1 id="content-not-found">Content not found.</h1>
-  <p>Go <a href="/">home</a>.</p>
-</PageLayout>
+<SiteLayout title="Content not found">
+  <main class="site-page">
+    <PageHeading title="Content not found." id="content-not-found" />
+    <ActionLink href="/">Go home</ActionLink>
+  </main>
+</SiteLayout>

@@ -1,35 +1,12 @@
 ---
 title: Deploying a Node Server on a bare metal VPS
-description: This was my exploration on how to deploy a Node.js to production on a bare metal server.
+description: A practical guide to deploying a Node.js server directly on a VPS, from server preparation to running an application with PM2.
+topics: ["Node.js", "Linux", "Deployment"]
 date: 2025-12-08
 tags: ["posts", "node.js", "server", "vps", "cloud", "production", "linux", "hetzner"]
 ---
 
 For a personal project I was working on, I wanted to deploy a nodejs server directly on the VPS without using any of the container solutions as it was a fairly basic project. I came up with a deployment guide for that project, which I'm now publishing to the public.
-
-## Table Of Contents
-
-- [Table Of Contents](#table-of-contents)
-- [Deployment](#deployment)
-  - [Prepare the production server](#prepare-the-production-server)
-    - [The root user](#the-root-user)
-    - [Creating a user account for your application](#creating-a-user-account-for-your-application)
-    - [Setting up a firewall](#setting-up-a-firewall)
-    - [Setting up SSH login for the application user](#setting-up-ssh-login-for-the-application-user)
-  - [Setting up NodeJS](#setting-up-nodejs)
-    - [Install curl](#install-curl)
-    - [Download the setup script](#download-the-setup-script)
-    - [Run the setup script with sudo](#run-the-setup-script-with-sudo)
-    - [Install Node.js](#install-node-js)
-    - [Verify that node is installed](#verify-that-node-is-installed)
-    - [Setting up NPM / Yarn](#setting-up-npm-yarn)
-    - [Installing build-essential package](#installing-build-essential-package)
-    - [Setting up Yarn (optional)](#setting-up-yarn-optional)
-  - [Copying over the server code](#copying-over-the-server-code)
-  - [Configuring the server](#configuring-the-server)
-    - [Env Variables](#env-variables)
-  - [Setting up PM2](#setting-up-pm2)
-- [Resources](#resources)
 
 ## Deployment
 

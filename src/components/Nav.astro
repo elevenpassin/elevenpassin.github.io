@@ -1,16 +1,29 @@
 ---
-const { home = false } = Astro.props;
+import { navigation } from "../lib/navigation.js";
+
+const { section } = Astro.props;
+const order = ["writings", "links", "code", "contact", "rss"];
 ---
 
-<header class="page-header">
-  <nav>
+<header class="site-header">
+  <a class="site-brand" href="/" aria-current={section === "home" ? "page" : undefined}>Alice Kile</a>
+  <nav aria-label="Main navigation">
     <ol>
-      {!home && <li id="nav-item-home"><a href="/">Alice Kile</a></li>}
-      <li><a href="https://github.com/elevenpassin/">code</a></li>
-      <li><a href="/blog/">writings</a></li>
-      <li><a href="/links/">links</a></li>
-      <li><a href="https://forms.gle/XHdJVvt21dXLYVZi8">contact</a></li>
-      <li><a href="/feed/feed.xml">rss</a></li>
+      {order.map((key) => {
+        const { label, href, external } = navigation[key];
+        return (
+          <li class={key === "contact" ? "site-contact" : undefined}>
+            <a
+              href={href}
+              class={section === key ? "site-active" : undefined}
+              aria-current={Astro.url.pathname === href ? "page" : undefined}
+            >
+              {label}
+              {external && <span aria-hidden="true"> ↗</span>}
+            </a>
+          </li>
+        );
+      })}
     </ol>
   </nav>
 </header>

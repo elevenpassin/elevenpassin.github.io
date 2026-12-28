@@ -1,19 +1,49 @@
 ---
-import Nav from "../components/Nav.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ActionLink from "../components/ActionLink.astro";
+import PostPreviews from "../components/PostPreviews.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { navigation } from "../lib/navigation.js";
+import { getPosts } from "../lib/posts.js";
+
+const posts = (await getPosts({ includeDrafts: false })).slice(0, 2);
 ---
 
-<BaseLayout styles={["/styles/page/nav.css", "/styles/index.css"]}>
-  <section class="jumbotron about-me">
-    <a href="/" class="home-btn">
-      <h1 id="alice-kile">Alice Kile</h1>
-    </a>
-    <Nav home />
-    <p>
-      I’m a full stack developer with experience in ecommerce and design systems. I believe in a strong cohesion of Business, User Experience, Technology for success!<br /><br />
+<SiteLayout section="home" shellClass="home-shell" styles={["/styles/index.css"]}>
+  <main>
+    <section class="home-intro" aria-labelledby="alice-kile">
+      <h1 id="alice-kile">Hi, I’m Alice.</h1>
+      <p class="home-lead">Full-stack developer with experience in ecommerce and design systems.</p>
+      <p>I believe in bringing business, user experience, and technology together to build successful software.</p>
+      <div class="home-actions">
+        <ActionLink href={navigation.writings.href} variant="primary" icon="→">Read my writings</ActionLink>
+        <ActionLink href="/docs/resume.pdf" icon="↗">Résumé (PDF)</ActionLink>
+      </div>
+    </section>
 
-      Topics I find interesting include: <a href="https://www.fsf.org/about/what-is-free-software">free software</a>, web, ux design, design systems, linux, nodejs, react, p2p, fediverse, accessibility, c, c++, javascript, html, css.<br /><br />
-    </p>
-    <p>Find my resume <a href="/docs/resume.pdf">here</a></p>
-  </section>
-</BaseLayout>
+    <section class="home-section" aria-labelledby="latest-writings">
+      <div class="home-section-heading">
+        <h2 id="latest-writings">Latest writings</h2>
+        <a href={navigation.writings.href} aria-label="See all writings">See all <span aria-hidden="true">→</span></a>
+      </div>
+      {posts.length > 0 && <PostPreviews posts={posts} />}
+    </section>
+
+    <section class="home-section" aria-labelledby="interests">
+      <h2 id="interests">Interests</h2>
+      <div class="home-interests">
+        <div>
+          <h3>Web &amp; design</h3>
+          <p>Web, UX design, design systems, accessibility, React, HTML, CSS</p>
+        </div>
+        <div>
+          <h3>Systems &amp; languages</h3>
+          <p>Linux, Node.js, C, C++, JavaScript</p>
+        </div>
+        <div>
+          <h3>Open ecosystems</h3>
+          <p><a href="https://www.fsf.org/about/what-is-free-software">Free software</a>, peer-to-peer technology, Fediverse</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

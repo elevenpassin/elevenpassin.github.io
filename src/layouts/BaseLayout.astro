@@ -13,7 +13,6 @@ const { title, styles = [] } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
-    <link href="/styles/base.css" rel="stylesheet" />
     {styles.map((href) => <link href={href} rel="stylesheet" />)}
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E1E07YLH8W"></script>
     <script is:inline>
@@ -27,8 +26,5 @@ const { title, styles = [] } = Astro.props;
   </head>
   <body>
     <slot />
-    <script>
-      import "../scripts/darkmode.js";
-    </script>
   </body>
 </html>

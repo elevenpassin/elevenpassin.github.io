@@ -1,44 +1,75 @@
 ---
 import prismStyles from "prismjs/themes/prism-okaidia.css?url";
+import PageHeading from "../components/PageHeading.astro";
 import { contentSlug } from "../lib/markdown.js";
+import { navigation } from "../lib/navigation.js";
 import { dateAttribute, formatDate, postPath, tagPath } from "../lib/posts.js";
-import PageLayout from "./PageLayout.astro";
+import SiteLayout from "./SiteLayout.astro";
 
-const { post, previousPost, nextPost } = Astro.props;
+const { post, headings, previousPost, nextPost } = Astro.props;
 const { title, date, tags } = post.data;
+const titleId = contentSlug(title);
+const contentsId = "table-of-contents";
+const sections = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== contentsId);
+const hasContentsAnchor = headings.some(({ slug }) => slug === contentsId);
 ---
 
-<PageLayout title={title} styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}>
-  <h1 id={contentSlug(title)}>{title}</h1>
-  <ul class="post-metadata">
-    <li>
-      <b>Published Date:</b>
-      <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
-    </li>
-    {tags.length > 0 && (
-      <li>
-        <b>Tags:</b>{" "}
-        {tags.map((tag, index) => (
-          <>{index > 0 && ", "}<a href={tagPath(tag)} class="post-tag">{tag}</a></>
-        ))}
-      </li>
-    )}
-  </ul>
-  <slot />
-  {(previousPost || nextPost) && (
-    <ul class="links-nextprev">
-      {previousPost && (
-        <li class="links-nextprev-prev">
-          ← Previous<br />
-          <a href={postPath(previousPost)}>{previousPost.data.title}</a>
-        </li>
+<SiteLayout title={title} section="writings" styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}>
+  <main>
+    <article aria-labelledby={titleId}>
+      <div class="post-header">
+        <PageHeading {title} id={titleId} backHref={navigation.writings.href} backLabel="All writings">
+          <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
+          {tags.length > 0 && (
+            <ul class="post-tags" aria-label="Tags">
+              {tags.map((tag) => <li><a href={tagPath(tag)}>{tag}</a></li>)}
+            </ul>
+          )}
+        </PageHeading>
+      </div>
+
+      <div class:list={["post-layout", { "post-layout-sidebar": sections.length > 0 }]}>
+        {sections.length > 0 && (
+          <details class="site-panel post-contents" id={hasContentsAnchor ? undefined : contentsId} data-post-contents>
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <ul>
+                {sections.map(({ depth, slug, text }) => (
+                  <li class:list={[{ "post-contents-subsection": depth === 3 }]}>
+                    <a href={`#${slug}`}>{text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
+        <div class="post-body">
+          <slot />
+        </div>
+      </div>
+
+      {(previousPost || nextPost) && (
+        <nav class="post-pagination" aria-label="Adjacent writings">
+          {previousPost && (
+            <a href={postPath(previousPost)} rel="prev"><span aria-hidden="true">←</span> Previous: {previousPost.data.title}</a>
+          )}
+          {nextPost && (
+            <a href={postPath(nextPost)} rel="next">Next: {nextPost.data.title} <span aria-hidden="true">→</span></a>
+          )}
+        </nav>
       )}
-      {nextPost && (
-        <li class="links-nextprev-next">
-          Next →<br />
-          <a href={postPath(nextPost)}>{nextPost.data.title}</a>
-        </li>
-      )}
-    </ul>
-  )}
-</PageLayout>
+    </article>
+  </main>
+
+  <script>
+    const contents = document.querySelector("details[data-post-contents]");
+    if (contents instanceof HTMLDetailsElement) {
+      const wide = window.matchMedia("(min-width: 56rem)");
+      function updateContents({ matches }) {
+        contents.open = matches;
+      }
+      updateContents(wide);
+      wide.addEventListener("change", updateContents);
+    }
+  </script>
+</SiteLayout>

@@ -1,0 +1,124 @@
+body {
+  margin: 0;
+  background: var(--site-background);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+  line-height: var(--site-leading-body);
+}
+
+.site-shell {
+  width: min(var(--site-width), 100% - var(--site-space-10));
+  margin-inline: auto;
+}
+
+.site-page {
+  padding-block: 2.75rem 3.5rem;
+}
+
+.site-page > .page-heading {
+  margin-block-end: var(--site-space-8);
+}
+
+.site-panel {
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+}
+
+.site-shell a {
+  color: var(--site-link);
+  text-underline-offset: 0.16em;
+}
+
+.site-shell a:focus-visible {
+  outline: var(--site-focus-width) solid currentColor;
+  outline-offset: var(--site-focus-offset);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-4);
+}
+
+.site-header {
+  padding-block: var(--site-space-10) var(--site-space-5);
+  border-bottom: 1px solid var(--site-border);
+}
+
+.site-header ol,
+.site-footer ul {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-2) var(--site-space-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--site-type-small);
+}
+
+.site-header a {
+  color: var(--site-text);
+  text-decoration: none;
+}
+
+.site-header .site-active {
+  color: var(--site-link);
+  text-decoration: underline;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-brand {
+  font: 700 var(--site-type-heading) / 1.2 var(--site-font-heading);
+}
+
+.site-footer {
+  padding-block: var(--site-space-5) 2.75rem;
+  border-top: 1px solid var(--site-border);
+  font-size: var(--site-type-label);
+}
+
+@media (max-width: 40rem) {
+  .site-page {
+    padding-block: var(--site-space-6) var(--site-space-10);
+  }
+
+  .site-header {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 1.375rem;
+    gap: var(--site-space-6);
+  }
+
+  .site-brand {
+    max-inline-size: calc(100% - 5rem);
+  }
+
+  .site-header ol,
+  .site-footer ul {
+    column-gap: var(--site-space-5);
+  }
+
+  .site-contact {
+    position: absolute;
+    inset-block-start: 1.625rem;
+    inset-inline-end: 0;
+  }
+
+  .site-contact a {
+    color: var(--site-link);
+    text-decoration: underline;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--site-space-2);
+  }
+}

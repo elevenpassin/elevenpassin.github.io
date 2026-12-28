@@ -1,6 +1,7 @@
 ---
-import PostList from "../../components/PostList.astro";
-import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import PostArchive from "../../components/PostArchive.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
 import { contentSlug } from "../../lib/markdown.js";
 import { getPosts, postTags } from "../../lib/posts.js";
 
@@ -14,10 +15,12 @@ export async function getStaticPaths() {
 }
 
 const { tag, posts } = Astro.props;
+const title = `Tagged “${tag}”`;
 ---
 
-<PageLayout title={`Tagged “${tag}”`} styles={["/styles/postslist.css"]}>
-  <h1 id={`tagged-${contentSlug(tag)}`}>Tagged “{tag}”</h1>
-  <PostList posts={posts} />
-  <p>See <a href="/tags/">all tags</a>.</p>
-</PageLayout>
+<SiteLayout {title} section="writings">
+  <main class="site-page">
+    <PageHeading {title} id={`tagged-${contentSlug(tag)}`} backHref="/tags/" backLabel="All tags" />
+    <PostArchive {posts} />
+  </main>
+</SiteLayout>

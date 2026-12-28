@@ -1,0 +1,63 @@
+---
+import { dateAttribute, formatDate, postPath } from "../lib/posts.js";
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-previews">
+  {posts.map((post) => (
+    <li>
+      <time datetime={dateAttribute(post.data.date)}>{formatDate(post.data.date)}</time>
+      <h3><a href={postPath(post)}>{post.data.title}</a></h3>
+      {post.data.description && <p>{post.data.description}</p>}
+      {post.data.topics?.length > 0 && (
+        <p class="post-preview-topics">{post.data.topics.join(" · ")}</p>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-previews {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-previews li {
+    padding-block-start: 1.375rem;
+  }
+
+  .post-previews li + li {
+    margin-block-start: 1.375rem;
+    border-top: 1px solid var(--site-border);
+  }
+
+  time {
+    display: block;
+    margin-block-end: 0.3rem;
+    color: var(--site-muted);
+    font-size: var(--site-type-caption);
+  }
+
+  .post-previews h3 {
+    margin: 0 0 0.375rem;
+    font: 600 var(--site-type-heading) / var(--site-leading-heading) var(--site-font-heading);
+  }
+
+  .post-previews p {
+    margin: 0;
+    color: var(--site-muted);
+  }
+
+  .post-previews .post-preview-topics {
+    margin-block-start: var(--site-space-1);
+    font-size: var(--site-type-caption);
+  }
+
+  @media (max-width: 40rem) {
+    .post-previews h3 {
+      font-size: var(--site-type-subheading);
+    }
+  }
+</style>

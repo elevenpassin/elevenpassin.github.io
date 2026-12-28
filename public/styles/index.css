@@ -1,25 +1,110 @@
-body {
-  display: grid;
+.home-shell h1,
+.home-shell h2,
+.home-shell h3,
+.home-shell p,
+.home-shell ul,
+.home-shell ol {
   margin: 0;
-  min-block-size: 100svh;
-  grid-template-rows: 1fr [aboutme-start] auto [aboutme-end] 1fr;
-  grid-template-columns: minmax(0, 1fr) [aboutme-start] min(72ch, 100% - 2rem) [aboutme-end] minmax(0, 1fr);
 }
 
-.about-me {
-  grid-area: aboutme;
+.home-intro {
+  padding-block: 4.25rem 4.625rem;
+}
+
+.home-shell h1,
+.home-shell h2 {
+  font-family: var(--site-font-heading);
+  line-height: var(--site-leading-heading);
+}
+
+.home-shell h1 {
+  font-size: var(--site-type-hero);
+  font-weight: 750;
+}
+
+.home-intro p {
+  max-inline-size: 70ch;
+  margin-block-start: var(--site-space-4);
+  color: var(--site-muted);
+  font-size: var(--site-type-lead);
+}
+
+.home-intro .home-lead {
+  max-inline-size: 55ch;
+  color: var(--site-text);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.home-actions {
   display: flex;
-  flex-direction: column;
-  padding-block: 1rem;
-  text-align: center;
+  flex-wrap: wrap;
+  gap: var(--site-space-3);
+  margin-block-start: 1.125rem;
 }
 
-.page-header {
+.home-section {
+  padding-block: 1.625rem 3.5rem;
+  border-top: 1px solid var(--site-border);
+}
+
+.home-shell h2 {
+  font-size: 2rem;
+}
+
+.home-section-heading {
   display: flex;
-  flex-flow: row;
-  justify-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--site-space-2) var(--site-space-4);
 }
 
-.page-header ol {
-  justify-content: center;
+.home-section-heading > a {
+  flex-shrink: 0;
+  font-size: var(--site-type-small);
+}
+
+.home-interests p {
+  color: var(--site-muted);
+}
+
+.home-interests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--site-space-4) var(--site-space-8);
+  margin-block-start: 0.875rem;
+  font-size: var(--site-type-label);
+}
+
+.home-interests h3 {
+  margin-block-end: var(--site-space-1);
+  font-size: var(--site-type-body);
+  font-weight: 650;
+}
+
+@media (max-width: 40rem) {
+  .home-intro {
+    padding-block: var(--site-space-10);
+  }
+
+  .home-intro p {
+    font-size: var(--site-type-body);
+  }
+
+  .home-intro .home-lead {
+    line-height: 1.4;
+  }
+
+  .home-section {
+    padding-block: 1.375rem var(--site-space-10);
+  }
+
+  .home-shell h2 {
+    font-size: var(--site-type-heading);
+  }
+
+  .home-interests {
+    grid-template-columns: 1fr;
+  }
 }
