@@ -1,7 +1,8 @@
 body {
   display: grid;
-  grid-template-rows: [header-start] 50px [header-end content-start] auto [content-end];
-  grid-template-columns: [page-start] auto [content-start] 45% [content-end] auto [page-end];
+  margin: 0;
+  grid-template-rows: [header-start] minmax(50px, auto) [header-end content-start] auto [content-end];
+  grid-template-columns: [page-start] minmax(0, 1fr) [content-start] min(72ch, 100% - 2rem) [content-end] minmax(0, 1fr) [page-end];
 }
 
 main {
@@ -16,4 +17,15 @@ main {
   display: grid;
   grid-area: content;
   grid-template-columns: subgrid;
+}
+
+.page-section img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+@media (max-width: 600px) {
+  :where(.page-section) :is(ul, ol) {
+    padding-inline-start: 1.25rem;
+  }
 }

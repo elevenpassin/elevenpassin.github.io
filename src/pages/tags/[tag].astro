@@ -1,0 +1,23 @@
+---
+import PostList from "../../components/PostList.astro";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { contentSlug } from "../../lib/markdown.js";
+import { getPosts, postTags } from "../../lib/posts.js";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+
+  return postTags(posts).map((tag) => ({
+    params: { tag: contentSlug(tag) },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<PageLayout title={`Tagged “${tag}”`} styles={["/styles/postslist.css"]}>
+  <h1 id={`tagged-${contentSlug(tag)}`}>Tagged “{tag}”</h1>
+  <PostList posts={posts} />
+  <p>See <a href="/tags/">all tags</a>.</p>
+</PageLayout>
