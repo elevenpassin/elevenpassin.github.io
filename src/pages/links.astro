@@ -1,24 +1,77 @@
 ---
-import PageLayout from "../layouts/PageLayout.astro";
+import Icon from "../components/Icon.astro";
+import PageHeading from "../components/PageHeading.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
 ---
 
-<PageLayout title="Links">
-  <section>
-    <table>
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Description</th>
-          <th>Link</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Beepbox</td>
-          <td>Super cool MIDI tool online!</td>
-          <td><a href="/beepbox/" aria-label="Go to BeepBox">Go</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-</PageLayout>
+<SiteLayout title="Links" section="links">
+  <main class="site-page">
+    <PageHeading title="Links" description="Tools and resources I find useful." />
+    <section class="site-panel resource-card" aria-labelledby="beepbox">
+      <div class="resource-copy">
+        <h2 id="beepbox">BeepBox</h2>
+        <p>Super cool MIDI tool online!</p>
+        <a href="/beepbox/">Open BeepBox <Icon name="forward" /></a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .resource-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.75fr);
+    max-inline-size: 45rem;
+    border-block-start: 3px solid var(--site-accent);
+  }
+
+  .resource-copy {
+    align-self: center;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .resource-card::after {
+    /* Circuit Board - Dark adapted from PatternCraft. See /credits/. */
+    --board-trace: color-mix(in srgb, var(--site-text) 34%, transparent);
+    --board-node: var(--site-accent);
+    content: "";
+    min-block-size: 10rem;
+    border-inline-start: 1px solid var(--site-border);
+    background-color: var(--site-accent-tint);
+    background-image:
+      radial-gradient(circle at 20px 20px, var(--board-node) 2px, transparent 2.5px),
+      radial-gradient(circle at 40px 40px, var(--board-node) 2px, transparent 2.5px),
+      repeating-linear-gradient(0deg, transparent 0 19px, var(--board-trace) 19px 20px),
+      repeating-linear-gradient(90deg, transparent 0 19px, var(--board-trace) 19px 20px);
+    background-size: 40px 40px;
+  }
+
+  h2 {
+    margin: 0;
+    font: 700 var(--site-type-heading) / var(--site-leading-heading) var(--site-font-heading);
+  }
+
+  p {
+    margin-block: var(--site-space-2);
+    color: var(--site-muted);
+  }
+
+  @media (max-width: 32rem) {
+    .resource-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resource-card::after {
+      min-block-size: 6rem;
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--site-border);
+    }
+
+    .resource-copy a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--site-space-1);
+      min-block-size: 2rem;
+    }
+  }
+</style>

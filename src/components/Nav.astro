@@ -1,16 +1,31 @@
 ---
-const { home = false } = Astro.props;
+import Icon from "./Icon.astro";
+import { navigation } from "../lib/navigation.js";
+
+const { section } = Astro.props;
+const order = ["writings", "links", "code", "contact", "rss"];
+const isHome = section === "home";
 ---
 
-<header class="page-header">
-  <nav>
+<header class:list={["site-header", { "site-header-home": isHome }]}>
+  {!isHome && <a class="site-brand" href="/">alice kile</a>}
+  <nav aria-label="Main navigation">
     <ol>
-      {!home && <li id="nav-item-home"><a href="/">Alice Kile</a></li>}
-      <li><a href="https://github.com/elevenpassin/">code</a></li>
-      <li><a href="/blog/">writings</a></li>
-      <li><a href="/links/">links</a></li>
-      <li><a href="https://forms.gle/XHdJVvt21dXLYVZi8">contact</a></li>
-      <li><a href="/feed/feed.xml">rss</a></li>
+      {order.map((key) => {
+        const { label, href, external } = navigation[key];
+        return (
+          <li>
+            <a
+              href={href}
+              class={section === key ? "site-active" : undefined}
+              aria-current={Astro.url.pathname === href ? "page" : undefined}
+            >
+              {label}
+              {external && <Icon name="external" />}
+            </a>
+          </li>
+        );
+      })}
     </ol>
   </nav>
 </header>

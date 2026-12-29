@@ -1,0 +1,27 @@
+---
+import PostPreviews from "./PostPreviews.astro";
+
+const { posts } = Astro.props;
+const groups = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
+---
+
+{[...groups].map(([year, yearPosts]) => (
+  <section class="post-year" aria-labelledby={`year-${year}`}>
+    <h2 id={`year-${year}`}>{year}</h2>
+    <PostPreviews posts={yearPosts} />
+  </section>
+))}
+
+<style>
+  .post-year + .post-year {
+    margin-block-start: var(--site-space-8);
+  }
+
+  .post-year h2 {
+    margin: 0;
+    padding-block-end: var(--site-space-2);
+    border-bottom: 2px solid var(--site-text);
+    color: var(--site-accent);
+    font: 600 var(--site-type-small) / 1.5 var(--site-font-mono);
+  }
+</style>

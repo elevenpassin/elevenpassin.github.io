@@ -1,44 +1,58 @@
 ---
 import prismStyles from "prismjs/themes/prism-okaidia.css?url";
+import Icon from "../components/Icon.astro";
+import PostContents from "../components/PostContents.astro";
+import PostHeader from "../components/PostHeader.astro";
+import PostShare from "../components/PostShare.astro";
+import PostSocialMeta from "../components/PostSocialMeta.astro";
 import { contentSlug } from "../lib/markdown.js";
-import { dateAttribute, formatDate, postPath, tagPath } from "../lib/posts.js";
-import PageLayout from "./PageLayout.astro";
+import { postPath } from "../lib/posts.js";
+import { postSocial } from "../lib/post-social.js";
+import SiteLayout from "./SiteLayout.astro";
 
-const { post, previousPost, nextPost } = Astro.props;
-const { title, date, tags } = post.data;
+const { post, headings, previousPost, nextPost } = Astro.props;
+const { title, featuredImage } = post.data;
+const social = postSocial(post, Astro.site);
+const generatedCover = !featuredImage;
+const contentWidth = generatedCover ? "site-content-width" : undefined;
+const titleId = contentSlug(title);
+const contentsId = "table-of-contents";
+const sections = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== contentsId);
+const hasContentsAnchor = headings.some(({ slug }) => slug === contentsId);
 ---
 
-<PageLayout title={title} styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}>
-  <h1 id={contentSlug(title)}>{title}</h1>
-  <ul class="post-metadata">
-    <li>
-      <b>Published Date:</b>
-      <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
-    </li>
-    {tags.length > 0 && (
-      <li>
-        <b>Tags:</b>{" "}
-        {tags.map((tag, index) => (
-          <>{index > 0 && ", "}<a href={tagPath(tag)} class="post-tag">{tag}</a></>
-        ))}
-      </li>
-    )}
-  </ul>
-  <slot />
-  {(previousPost || nextPost) && (
-    <ul class="links-nextprev">
-      {previousPost && (
-        <li class="links-nextprev-prev">
-          ← Previous<br />
-          <a href={postPath(previousPost)}>{previousPost.data.title}</a>
-        </li>
+<SiteLayout
+  title={title}
+  section="writings"
+  shellClass={generatedCover ? "site-shell-wide" : undefined}
+  styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}
+>
+  <PostSocialMeta slot="head" {social} />
+  <main>
+    <article aria-labelledby={titleId}>
+      <PostHeader {post} {titleId} {contentWidth} />
+
+      <div class:list={["post-layout", contentWidth, { "post-layout-sidebar": sections.length > 0 }]}>
+        {sections.length > 0 && (
+          <PostContents {sections} id={hasContentsAnchor ? undefined : contentsId} />
+        )}
+        <div class="post-body">
+          <slot />
+        </div>
+      </div>
+
+      <PostShare title={social.title} url={social.url} {contentWidth} />
+
+      {(previousPost || nextPost) && (
+        <nav class:list={["post-pagination", contentWidth]} aria-label="Adjacent writings">
+          {previousPost && (
+            <a href={postPath(previousPost)} rel="prev"><Icon name="back" /> Previous: {previousPost.data.title}</a>
+          )}
+          {nextPost && (
+            <a href={postPath(nextPost)} rel="next">Next: {nextPost.data.title} <Icon name="forward" /></a>
+          )}
+        </nav>
       )}
-      {nextPost && (
-        <li class="links-nextprev-next">
-          Next →<br />
-          <a href={postPath(nextPost)}>{nextPost.data.title}</a>
-        </li>
-      )}
-    </ul>
-  )}
-</PageLayout>
+    </article>
+  </main>
+</SiteLayout>

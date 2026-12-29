@@ -1,12 +1,15 @@
 ---
-import PostList from "../../components/PostList.astro";
-import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import PostArchive from "../../components/PostArchive.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getPosts } from "../../lib/posts.js";
 
 const posts = await getPosts();
 ---
 
-<PageLayout title="Archive" styles={["/styles/postslist.css"]}>
-  <h1 id="archive">Archive</h1>
-  <PostList posts={posts} />
-</PageLayout>
+<SiteLayout title="Writings" section="writings">
+  <main class="site-page">
+    <PageHeading title="Writings" id="archive" pattern="grid" description="Notes, tutorials, and experiments in software development." />
+    <PostArchive {posts} />
+  </main>
+</SiteLayout>

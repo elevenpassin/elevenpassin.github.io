@@ -1,0 +1,30 @@
+---
+import Icon from "./Icon.astro";
+
+const { sections, id } = Astro.props;
+---
+
+<details class="site-panel post-contents" {id} data-post-contents>
+  <summary>On this page <Icon name="disclosure" /></summary>
+  <nav aria-label="On this page">
+    <ul>
+      {sections.map(({ depth, slug, text }) => (
+        <li class:list={[{ "post-contents-subsection": depth === 3 }]}>
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<script>
+  const contents = document.querySelector("details[data-post-contents]");
+  if (contents instanceof HTMLDetailsElement) {
+    const wide = window.matchMedia("(min-width: 56rem)");
+    function updateContents({ matches }) {
+      contents.open = matches;
+    }
+    updateContents(wide);
+    wide.addEventListener("change", updateContents);
+  }
+</script>

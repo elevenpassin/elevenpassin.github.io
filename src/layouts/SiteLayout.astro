@@ -1,0 +1,22 @@
+---
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+const { title, section, styles = [], shellClass } = Astro.props;
+const siteStyles = [
+  "/styles/tokens/base.css",
+  "/styles/tokens/functional.css",
+  "/styles/patterns.css",
+  "/styles/site.css",
+];
+---
+
+<BaseLayout title={title} styles={[...siteStyles, ...styles]}>
+  <slot name="head" slot="head" />
+  <div class:list={["site-shell", shellClass]}>
+    <Nav section={section} />
+    <slot />
+    <SiteFooter />
+  </div>
+</BaseLayout>

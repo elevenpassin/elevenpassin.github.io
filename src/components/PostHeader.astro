@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import PageHeading from "./PageHeading.astro";
+import PostHeaderPattern from "./PostHeaderPattern.astro";
+import { navigation } from "../lib/navigation.js";
+import { dateAttribute, formatDate, tagPath } from "../lib/posts.js";
+
+const { post, titleId, contentWidth } = Astro.props;
+const { title, date, tags, featuredImage } = post.data;
+const generatedCover = !featuredImage;
+---
+
+<div class:list={["post-header", generatedCover ? "post-header-cover" : "post-header-featured"]}>
+  {generatedCover && <PostHeaderPattern postId={post.id} />}
+  <div class={contentWidth}>
+    <PageHeading {title} id={titleId} backHref={navigation.writings.href} backLabel="All writings">
+      <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
+      {tags.length > 0 && (
+        <ul class="post-tags" aria-label="Tags">
+          {tags.map((tag) => <li><a href={tagPath(tag)}>{tag}</a></li>)}
+        </ul>
+      )}
+    </PageHeading>
+  </div>
+  {featuredImage && (
+    <div class="post-header-art post-featured-image">
+      <Image
+        src={featuredImage.src}
+        alt={featuredImage.alt}
+        widths={[320, 640]}
+        sizes="(max-width: 48rem) calc(100vw - 2.5rem), 21rem"
+        loading="eager"
+      />
+    </div>
+  )}
+</div>

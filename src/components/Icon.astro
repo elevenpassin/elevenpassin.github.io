@@ -1,0 +1,53 @@
+---
+interface Props {
+  name: "back" | "forward" | "external" | "disclosure" | "bluesky" | "reddit" | "mail" | "link";
+}
+
+const { name } = Astro.props;
+---
+
+<span class:list={["site-icon", `site-icon-${name}`]} aria-hidden="true"></span>
+
+<style>
+  .site-icon {
+    display: inline-block;
+    flex: none;
+    width: var(--site-icon-size, 1.25em);
+    height: var(--site-icon-size, 1.25em);
+    vertical-align: middle;
+    background-color: currentColor;
+    mask: var(--site-icon-image) center / contain no-repeat;
+  }
+
+  .site-icon-back {
+    --site-icon-image: url("/img/kenney-game-icons/arrowLeft.png");
+  }
+
+  .site-icon-forward {
+    --site-icon-image: url("/img/kenney-game-icons/arrowRight.png");
+  }
+
+  .site-icon-external {
+    --site-icon-image: url("/img/kenney-game-icons/upRight.png");
+  }
+
+  .site-icon-disclosure {
+    --site-icon-image: url("/img/kenney-game-icons/down.png");
+  }
+
+  .site-icon-bluesky {
+    --site-icon-image: url("/img/share-icons/bluesky.svg");
+  }
+
+  .site-icon-reddit {
+    --site-icon-image: url("/img/share-icons/reddit.svg");
+  }
+
+  .site-icon-mail {
+    --site-icon-image: url("/img/share-icons/mail.svg");
+  }
+
+  .site-icon-link {
+    --site-icon-image: url("/img/share-icons/link.svg");
+  }
+</style>

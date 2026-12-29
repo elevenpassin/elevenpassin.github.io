@@ -1,0 +1,98 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  id?: string;
+  backHref?: string;
+  backLabel?: string;
+  description?: string;
+  pattern?: "grid" | "dots";
+}
+
+const { title, id, backHref, backLabel, description, pattern } = Astro.props;
+---
+
+<header class:list={["page-heading", pattern && "page-heading-patterned", pattern && `page-heading-${pattern}`]}>
+  {backHref && (
+    <a class="page-heading-back" href={backHref}><Icon name="back" /> {backLabel}</a>
+  )}
+  <h1 id={id}>{title}</h1>
+  {description && <p>{description}</p>}
+  <slot />
+</header>
+
+<style>
+  .page-heading h1 {
+    max-inline-size: var(--page-heading-width, none);
+    margin: 0 0 var(--page-heading-gap, var(--site-space-3));
+    font: 700 var(--site-type-page-title) / 0.98 var(--site-font-heading);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .page-heading-back {
+    display: inline-block;
+    margin-block-end: var(--site-space-4);
+    font: var(--site-type-caption) / 1.5 var(--site-font-mono);
+  }
+
+  .page-heading p {
+    margin: 0;
+    color: var(--site-muted);
+  }
+
+  .page-heading-patterned {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    box-sizing: border-box;
+    min-block-size: 10rem;
+    padding-block: var(--site-space-5) var(--site-space-6);
+    border-block-end: 1px solid var(--site-border);
+  }
+
+  .page-heading-patterned::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 42%;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--site-accent-tint) 45%, transparent);
+    background-image: var(--heading-pattern-image);
+    background-size: var(--heading-pattern-size);
+    mask-image: linear-gradient(to right, transparent, #000 75%);
+    pointer-events: none;
+  }
+
+  .page-heading-grid {
+    --heading-pattern-image: var(--site-pattern-grid);
+    --heading-pattern-size: var(--site-pattern-grid-size);
+  }
+
+  .page-heading-dots {
+    --heading-pattern-image: var(--site-pattern-dots);
+    --heading-pattern-size: var(--site-pattern-dots-size);
+  }
+
+  @media (max-width: 40rem) {
+    .page-heading-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--site-space-1);
+      min-block-size: 2rem;
+      margin-block-end: var(--site-space-2);
+    }
+
+    .page-heading-patterned {
+      min-block-size: 0;
+      padding-block: 0 2.75rem;
+    }
+
+    .page-heading-patterned::after {
+      inset: auto 0 0;
+      block-size: 1.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import { postPatternSeed } from "../lib/post-pattern.js";
+
+interface Props {
+  postId: string;
+}
+
+const { postId } = Astro.props;
+const seed = postPatternSeed(postId);
+const motifs = ["weave", "dots", "stripes", "checkers", "rings", "traces"];
+const motif = motifs[seed % motifs.length];
+const geometry = {
+  "--post-cover-cell": `${26 + (seed >>> 3) % 30}px`,
+  "--post-cover-angle": `${24 + (seed >>> 9) % 44}deg`,
+  "--post-cover-focus-x": `${50 + (seed >>> 16) % 32}%`,
+  "--post-cover-focus-y": `${20 + (seed >>> 23) % 58}%`,
+};
+---
+
+<div
+  class:list={["post-header-pattern", `post-cover-${motif}`]}
+  style={geometry}
+  aria-hidden="true"
+></div>
+
+<style>
+  .post-header-pattern {
+    --post-cover-ink: color-mix(in srgb, var(--site-accent) 53%, transparent);
+    --post-cover-faint-ink: color-mix(in srgb, var(--site-accent) 24%, transparent);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at var(--post-cover-focus-x) var(--post-cover-focus-y),
+      var(--site-accent-tint),
+      var(--site-surface) 85%
+    );
+  }
+
+  .post-header-pattern::after {
+    --post-cover-wash: color-mix(in srgb, var(--site-background) 77%, transparent);
+    --post-cover-gutter: max(0px, calc((100% - var(--site-width)) / 2 - 2rem));
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--post-cover-wash) var(--post-cover-gutter),
+      var(--post-cover-wash) calc(100% - var(--post-cover-gutter)),
+      transparent
+    );
+  }
+
+  .post-header-pattern::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem;
+    background-image: var(--post-cover-pattern);
+    background-size: var(--post-cover-tile, auto);
+    mask-image: radial-gradient(
+      ellipse 115% 150% at var(--post-cover-focus-x) var(--post-cover-focus-y),
+      #000 25%,
+      transparent 100%
+    );
+  }
+
+  .post-cover-weave {
+    --post-cover-pattern: var(--site-pattern-grid);
+    --post-cover-tile: var(--post-cover-cell) var(--post-cover-cell);
+  }
+
+  .post-cover-dots {
+    --post-cover-pattern:
+      radial-gradient(circle at 25% 25%, var(--post-cover-ink) 2px, transparent 3px),
+      radial-gradient(circle at 75% 75%, var(--post-cover-faint-ink) 2px, transparent 3px);
+    --post-cover-tile: var(--post-cover-cell) var(--post-cover-cell);
+  }
+
+  .post-cover-stripes {
+    --post-cover-pattern: repeating-linear-gradient(
+      var(--post-cover-angle),
+      transparent 0 calc(var(--post-cover-cell) - 6px),
+      var(--post-cover-ink) calc(var(--post-cover-cell) - 6px) var(--post-cover-cell)
+    );
+  }
+
+  .post-cover-checkers {
+    --post-cover-pattern: conic-gradient(
+      var(--post-cover-faint-ink) 25%,
+      transparent 0 50%,
+      var(--post-cover-faint-ink) 0 75%,
+      transparent 0
+    );
+    --post-cover-tile: var(--post-cover-cell) var(--post-cover-cell);
+  }
+
+  .post-cover-rings {
+    --post-cover-pattern: repeating-radial-gradient(
+      circle at var(--post-cover-focus-x) var(--post-cover-focus-y),
+      transparent 0 calc(var(--post-cover-cell) - 2px),
+      var(--post-cover-ink) calc(var(--post-cover-cell) - 2px) var(--post-cover-cell)
+    );
+  }
+
+  .post-cover-traces {
+    --post-cover-trace-ink: color-mix(in srgb, var(--site-text) 32%, transparent);
+    --post-cover-pattern:
+      radial-gradient(circle at center, var(--post-cover-ink) 2px, transparent 3px),
+      linear-gradient(90deg, transparent calc(50% - 0.5px), var(--post-cover-trace-ink) 0 calc(50% + 0.5px), transparent 0),
+      linear-gradient(transparent calc(50% - 0.5px), var(--post-cover-trace-ink) 0 calc(50% + 0.5px), transparent 0);
+    --post-cover-tile: var(--post-cover-cell) var(--post-cover-cell);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post-header-pattern::before {
+      animation: post-pattern-settle 4s ease-out both;
+    }
+
+    @keyframes post-pattern-settle {
+      from {
+        opacity: 0.7;
+        transform: translate(-6px, 4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+</style>

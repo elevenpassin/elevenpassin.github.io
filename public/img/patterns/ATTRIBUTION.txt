@@ -1,0 +1,7 @@
+Moroccan Flower Pattern by Tomislava Babić, via Toptal Subtle Patterns
+https://www.toptal.com/designers/subtlepatterns/moroccan-flower-pattern/
+
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The PNG is unchanged. The website tints and scales its display with CSS.

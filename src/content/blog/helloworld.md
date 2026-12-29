@@ -1,6 +1,6 @@
 ---
 title: Hello World
-description: First blog!
+description: This is my first blog post!
 date: 2024-11-17
 tags: second
 ---

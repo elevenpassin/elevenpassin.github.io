@@ -1045,20 +1045,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-x64-gnu@npm:4.34.8":
-  version: 4.34.8
-  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.34.8"
-  conditions: os=linux & cpu=x64 & libc=glibc
-  languageName: node
-  linkType: hard
-
-"@rollup/rollup-win32-x64-msvc@npm:4.34.8":
-  version: 4.34.8
-  resolution: "@rollup/rollup-win32-x64-msvc@npm:4.34.8"
-  conditions: os=win32 & cpu=x64
-  languageName: node
-  linkType: hard
-
 "@shikijs/core@npm:4.8.2":
   version: 4.8.2
   resolution: "@shikijs/core@npm:4.8.2"
@@ -1697,22 +1683,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"darkreader@npm:^4.9.105":
-  version: 4.9.105
-  resolution: "darkreader@npm:4.9.105"
-  dependencies:
-    "@rollup/rollup-linux-x64-gnu": "npm:4.34.8"
-    "@rollup/rollup-win32-x64-msvc": "npm:4.34.8"
-    malevic: "npm:0.20.2"
-  dependenciesMeta:
-    "@rollup/rollup-linux-x64-gnu":
-      optional: true
-    "@rollup/rollup-win32-x64-msvc":
-      optional: true
-  checksum: 10c0/8a0d6cd95d7083bd5e3c2baca9e931e6a1971f7923108104a3205057542659d2d9e97eb4be50cee3d6085fd9bbb8a74b75383473205ec2d51cd13f2ffe15d0cf
-  languageName: node
-  linkType: hard
-
 "debug@npm:4, debug@npm:^4.3.4":
   version: 4.3.7
   resolution: "debug@npm:4.3.7"
@@ -1863,10 +1833,10 @@ __metadata:
     "@astrojs/markdown-remark": "npm:^7.4.0"
     "@sindresorhus/slugify": "npm:^2.2.1"
     astro: "npm:^7.5.4"
-    darkreader: "npm:^4.9.105"
     parse-srcset: "npm:^1.0.2"
     parse5: "npm:^8.0.0"
     prismjs: "npm:^1.30.0"
+    sharp: "npm:^0.35.4"
   languageName: unknown
   linkType: soft
 
@@ -2774,13 +2744,6 @@ __metadata:
     promise-retry: "npm:^2.0.1"
     ssri: "npm:^10.0.0"
   checksum: 10c0/df5f4dbb6d98153b751bccf4dc4cc500de85a96a9331db9805596c46aa9f99d9555983954e6c1266d9f981ae37a9e4647f42b9a4bb5466f867f4012e582c9e7e
-  languageName: node
-  linkType: hard
-
-"malevic@npm:0.20.2":
-  version: 0.20.2
-  resolution: "malevic@npm:0.20.2"
-  checksum: 10c0/cff8b3b724a5ac8e6688930997420374a06c1a34cac610a79e76ca53b654970f147ec55e5e2757cd3713940a56a1f7bfb82d64884fd26c88c79fec76a46c2ddf
   languageName: node
   linkType: hard
 

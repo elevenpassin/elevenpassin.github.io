@@ -1,19 +1,12 @@
 import { getCollection } from "astro:content";
 import { contentSlug } from "./markdown.js";
 
-const dateFormats = {
-  full: new Intl.DateTimeFormat("en-GB", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-    day: "2-digit",
-  }),
-  month: new Intl.DateTimeFormat("en-GB", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-  }),
-};
+const postDateFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "UTC",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 
 export async function getPosts({ includeDrafts = import.meta.env.DEV } = {}) {
   const posts = await getCollection("posts", ({ data }) => includeDrafts || !data.draft);
@@ -51,6 +44,6 @@ export function dateAttribute(date) {
   return date.toISOString().slice(0, 10);
 }
 
-export function formatDate(date, format = "full") {
-  return dateFormats[format].format(date);
+export function formatDate(date) {
+  return postDateFormat.format(date);
 }

@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+import { navigation } from "../lib/navigation.js";
+
+const links = [navigation.code, navigation.contact, navigation.rss];
+---
+
+<footer class="site-footer">
+  <span>Alice Kile</span>
+  <nav aria-label="Footer navigation">
+    <ul>
+      {links.map(({ label, href, external }) => (
+        <li><a href={href}>{label}{external && <Icon name="external" />}</a></li>
+      ))}
+      <li><a href="/credits/" aria-current={Astro.url.pathname === "/credits/" ? "page" : undefined}>Credits</a></li>
+    </ul>
+  </nav>
+</footer>

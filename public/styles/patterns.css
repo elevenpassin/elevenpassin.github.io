@@ -1,0 +1,22 @@
+:root {
+  /* Diagonal Cross Grid, Dark Dot Matrix, and Diagonal Stripes adapted from
+     PatternCraft by Megh Bari, MIT. See /credits/. */
+  --site-pattern-grid-ink: color-mix(in srgb, var(--site-accent) 52%, transparent);
+  --site-pattern-grid:
+    linear-gradient(45deg, transparent 49%, var(--site-pattern-grid-ink) 49% 51%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, var(--site-pattern-grid-ink) 49% 51%, transparent 51%);
+  --site-pattern-grid-size: 40px 40px;
+
+  --site-pattern-dot-ink: color-mix(in srgb, var(--site-accent) 64%, transparent);
+  --site-pattern-dot-secondary: color-mix(in srgb, var(--site-accent) 44%, transparent);
+  --site-pattern-dots:
+    radial-gradient(circle at 25% 25%, var(--site-pattern-dot-ink) 1px, transparent 1.5px),
+    radial-gradient(circle at 75% 75%, var(--site-pattern-dot-secondary) 1px, transparent 1.5px);
+  --site-pattern-dots-size: 12px 12px;
+
+  --site-pattern-stripes: repeating-linear-gradient(
+    45deg,
+    transparent 0 2px,
+    var(--site-border) 2px 4px
+  );
+}

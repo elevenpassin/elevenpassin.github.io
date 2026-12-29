@@ -1,19 +1,57 @@
 ---
-import Nav from "../components/Nav.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import ActionLink from "../components/ActionLink.astro";
+import Icon from "../components/Icon.astro";
+import PostPreviews from "../components/PostPreviews.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { navigation } from "../lib/navigation.js";
+import { getPosts } from "../lib/posts.js";
+
+const posts = (await getPosts({ includeDrafts: false })).slice(0, 2);
 ---
 
-<BaseLayout styles={["/styles/page/nav.css", "/styles/index.css"]}>
-  <section class="jumbotron about-me">
-    <a href="/" class="home-btn">
-      <h1 id="alice-kile">Alice Kile</h1>
-    </a>
-    <Nav home />
-    <p>
-      I’m a full stack developer with experience in ecommerce and design systems. I believe in a strong cohesion of Business, User Experience, Technology for success!<br /><br />
+<SiteLayout section="home" shellClass="home-shell" styles={["/styles/index.css"]}>
+  <main>
+    <section class="home-intro" aria-labelledby="alice-kile">
+      <h1 id="alice-kile">Alice <span>Kile</span></h1>
+      <div class="home-portrait">
+        <img src="/img/alice.png" width="500" height="500" alt="Portrait of Alice Kile" fetchpriority="high" />
+      </div>
+      <div class="home-intro-copy">
+        <p class="home-lead">I’m a full-stack developer working across ecommerce and design systems.</p>
+        <p>I care about how business, user experience, and technology fit together to make software work better.</p>
+        <div class="home-actions">
+          <ActionLink href={navigation.writings.href} variant="primary" icon="forward">Read my writing</ActionLink>
+          <a href="/docs/resume.pdf">Résumé (PDF)</a>
+        </div>
+      </div>
+    </section>
 
-      Topics I find interesting include: <a href="https://www.fsf.org/about/what-is-free-software">free software</a>, web, ux design, design systems, linux, nodejs, react, p2p, fediverse, accessibility, c, c++, javascript, html, css.<br /><br />
-    </p>
-    <p>Find my resume <a href="/docs/resume.pdf">here</a></p>
-  </section>
-</BaseLayout>
+    {posts.length > 0 && <section class="home-section home-writing" aria-labelledby="latest-writings">
+      <div class="home-section-heading">
+        <h2 id="latest-writings">Writing</h2>
+        <a href={navigation.writings.href}>Full archive <Icon name="forward" /></a>
+      </div>
+      <PostPreviews posts={posts} />
+    </section>}
+
+    <section class="home-section" aria-labelledby="interests">
+      <div class="home-section-heading">
+        <h2 id="interests">Interests</h2>
+      </div>
+      <div class="home-interests">
+        <div>
+          <h3>Web &amp; design</h3>
+          <p>Web, UX design, design systems, accessibility, React, HTML, CSS</p>
+        </div>
+        <div>
+          <h3>Systems &amp; languages</h3>
+          <p>Linux, Node.js, C, C++, JavaScript</p>
+        </div>
+        <div>
+          <h3>Open ecosystems</h3>
+          <p><a href="https://www.fsf.org/about/what-is-free-software">Free software</a>, peer-to-peer technology, Fediverse</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

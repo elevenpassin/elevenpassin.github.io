@@ -1,13 +1,17 @@
 ---
-import PageLayout from "../../layouts/PageLayout.astro";
+import PageHeading from "../../components/PageHeading.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { navigation } from "../../lib/navigation.js";
 import { getPosts, postTags, tagPath } from "../../lib/posts.js";
 
 const tags = postTags(await getPosts());
 ---
 
-<PageLayout title="Tags">
-  <h1 id="tags">Tags</h1>
-  <ul>
-    {tags.map((tag) => <li><a href={tagPath(tag)} class="post-tag">{tag}</a></li>)}
-  </ul>
-</PageLayout>
+<SiteLayout title="Tags" section="writings" styles={["/styles/tags.css"]}>
+  <main class="site-page">
+    <PageHeading title="Tags" id="tags" pattern="dots" backHref={navigation.writings.href} backLabel="All writings" />
+    <ul class="tag-index">
+      {tags.map((tag) => <li><a class="site-panel" href={tagPath(tag)}>{tag}</a></li>)}
+    </ul>
+  </main>
+</SiteLayout>
