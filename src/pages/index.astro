@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/alice.png";
 import ActionLink from "../components/ActionLink.astro";
 import Icon from "../components/Icon.astro";
 import PostPreviews from "../components/PostPreviews.astro";
@@ -9,15 +11,30 @@ import { getPosts } from "../lib/posts.js";
 const posts = (await getPosts({ includeDrafts: false })).slice(0, 2);
 ---
 
-<SiteLayout section="home" shellClass="home-shell" styles={["/styles/index.css"]}>
+<SiteLayout
+  title="Software Engineer"
+  description="Alice Kile is a software engineer who works across ecommerce and design systems and writes about building software."
+  section="home"
+  shellClass="home-shell"
+  styles={["/styles/index.css"]}
+>
   <main>
     <section class="home-intro" aria-labelledby="alice-kile">
       <h1 id="alice-kile">Alice <span>Kile</span></h1>
       <div class="home-portrait">
-        <img src="/img/alice.png" width="500" height="500" alt="Portrait of Alice Kile" fetchpriority="high" />
+        <Image
+          src={portrait}
+          alt="Portrait of Alice Kile"
+          format="webp"
+          quality={85}
+          widths={[160, 320, 500]}
+          sizes="(max-width: 46rem) clamp(6.75rem, 30vw, 9.5rem), 20rem"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
       <div class="home-intro-copy">
-        <p class="home-lead">I’m a full-stack developer working across ecommerce and design systems.</p>
+        <p class="home-lead">I’m a software engineer working across ecommerce and design systems.</p>
         <p>I care about how business, user experience, and technology fit together to make software work better.</p>
         <div class="home-actions">
           <ActionLink href={navigation.writings.href} variant="primary" icon="forward">Read my writing</ActionLink>

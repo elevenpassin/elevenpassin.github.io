@@ -5,8 +5,6 @@ const { social } = Astro.props;
 const { title, description, url, image, imageAlt, published, tags } = social;
 ---
 
-<link rel="canonical" href={url} />
-<meta name="description" content={description} />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Alice Kile" />
 <meta property="og:title" content={title} />

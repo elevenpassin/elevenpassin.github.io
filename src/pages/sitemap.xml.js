@@ -3,7 +3,7 @@ import { escapeXml } from "../lib/xml.js";
 
 export async function GET({ site }) {
   const posts = await getPosts({ includeDrafts: false });
-  const pages = ["/", "/blog/", "/links/", "/tags/", "/credits/", "/beepbox/", "/feed/feed.xml"];
+  const pages = ["/", "/blog/", "/links/", "/tags/", "/credits/"];
   const entries = [
     ...pages.map((path) => ({ path })),
     ...posts.map((post) => ({ path: postPath(post), date: dateAttribute(post.data.date) })),
