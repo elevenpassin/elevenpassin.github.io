@@ -7,7 +7,12 @@ import { getPosts, postTags, tagPath } from "../../lib/posts.js";
 const tags = postTags(await getPosts());
 ---
 
-<SiteLayout title="Tags" section="writings" styles={["/styles/tags.css"]}>
+<SiteLayout
+  title="Writing Topics"
+  description="Browse Alice Kile’s writing by topic, including Node.js, Linux, and server deployment."
+  section="writings"
+  styles={["/styles/tags.css"]}
+>
   <main class="site-page">
     <PageHeading title="Tags" id="tags" pattern="dots" backHref={navigation.writings.href} backLabel="All writings" />
     <ul class="tag-index">

@@ -23,6 +23,9 @@ const hasContentsAnchor = headings.some(({ slug }) => slug === contentsId);
 
 <SiteLayout
   title={title}
+  description={social.description}
+  canonical={social.url}
+  noindex={post.data.draft}
   section="writings"
   shellClass={generatedCover ? "site-shell-wide" : undefined}
   styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}

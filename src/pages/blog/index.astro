@@ -5,11 +5,12 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import { getPosts } from "../../lib/posts.js";
 
 const posts = await getPosts();
+const description = "Notes, tutorials, and experiments in software development.";
 ---
 
-<SiteLayout title="Writings" section="writings">
+<SiteLayout title="Software Engineering Writing" {description} section="writings">
   <main class="site-page">
-    <PageHeading title="Writings" id="archive" pattern="grid" description="Notes, tutorials, and experiments in software development." />
+    <PageHeading title="Writings" id="archive" pattern="grid" {description} />
     <PostArchive {posts} />
   </main>
 </SiteLayout>
