@@ -1,75 +1,58 @@
 ---
 import prismStyles from "prismjs/themes/prism-okaidia.css?url";
-import PageHeading from "../components/PageHeading.astro";
+import Icon from "../components/Icon.astro";
+import PostContents from "../components/PostContents.astro";
+import PostHeader from "../components/PostHeader.astro";
+import PostShare from "../components/PostShare.astro";
+import PostSocialMeta from "../components/PostSocialMeta.astro";
 import { contentSlug } from "../lib/markdown.js";
-import { navigation } from "../lib/navigation.js";
-import { dateAttribute, formatDate, postPath, tagPath } from "../lib/posts.js";
+import { postPath } from "../lib/posts.js";
+import { postSocial } from "../lib/post-social.js";
 import SiteLayout from "./SiteLayout.astro";
 
 const { post, headings, previousPost, nextPost } = Astro.props;
-const { title, date, tags } = post.data;
+const { title, featuredImage } = post.data;
+const social = postSocial(post, Astro.site);
+const generatedCover = !featuredImage;
+const contentWidth = generatedCover ? "site-content-width" : undefined;
 const titleId = contentSlug(title);
 const contentsId = "table-of-contents";
 const sections = headings.filter(({ depth, slug }) => (depth === 2 || depth === 3) && slug !== contentsId);
 const hasContentsAnchor = headings.some(({ slug }) => slug === contentsId);
 ---
 
-<SiteLayout title={title} section="writings" styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}>
+<SiteLayout
+  title={title}
+  section="writings"
+  shellClass={generatedCover ? "site-shell-wide" : undefined}
+  styles={[prismStyles, "/styles/prism-diff.css", "/styles/post.css"]}
+>
+  <PostSocialMeta slot="head" {social} />
   <main>
     <article aria-labelledby={titleId}>
-      <div class="post-header">
-        <PageHeading {title} id={titleId} backHref={navigation.writings.href} backLabel="All writings">
-          <time datetime={dateAttribute(date)}>{formatDate(date)}</time>
-          {tags.length > 0 && (
-            <ul class="post-tags" aria-label="Tags">
-              {tags.map((tag) => <li><a href={tagPath(tag)}>{tag}</a></li>)}
-            </ul>
-          )}
-        </PageHeading>
-      </div>
+      <PostHeader {post} {titleId} {contentWidth} />
 
-      <div class:list={["post-layout", { "post-layout-sidebar": sections.length > 0 }]}>
+      <div class:list={["post-layout", contentWidth, { "post-layout-sidebar": sections.length > 0 }]}>
         {sections.length > 0 && (
-          <details class="site-panel post-contents" id={hasContentsAnchor ? undefined : contentsId} data-post-contents>
-            <summary>On this page</summary>
-            <nav aria-label="On this page">
-              <ul>
-                {sections.map(({ depth, slug, text }) => (
-                  <li class:list={[{ "post-contents-subsection": depth === 3 }]}>
-                    <a href={`#${slug}`}>{text}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </details>
+          <PostContents {sections} id={hasContentsAnchor ? undefined : contentsId} />
         )}
         <div class="post-body">
           <slot />
         </div>
       </div>
 
+      <PostShare title={social.title} url={social.url} {contentWidth} />
+
       {(previousPost || nextPost) && (
-        <nav class="post-pagination" aria-label="Adjacent writings">
+        <nav class:list={["post-pagination", contentWidth]} aria-label="Adjacent writings">
           {previousPost && (
-            <a href={postPath(previousPost)} rel="prev"><span aria-hidden="true">←</span> Previous: {previousPost.data.title}</a>
+            <a href={postPath(previousPost)} rel="prev"><Icon name="back" /> Previous: {previousPost.data.title}</a>
           )}
           {nextPost && (
-            <a href={postPath(nextPost)} rel="next">Next: {nextPost.data.title} <span aria-hidden="true">→</span></a>
+            <a href={postPath(nextPost)} rel="next">Next: {nextPost.data.title} <Icon name="forward" /></a>
           )}
         </nav>
       )}
     </article>
   </main>
-
-  <script>
-    const contents = document.querySelector("details[data-post-contents]");
-    if (contents instanceof HTMLDetailsElement) {
-      const wide = window.matchMedia("(min-width: 56rem)");
-      function updateContents({ matches }) {
-        contents.open = matches;
-      }
-      updateContents(wide);
-      wide.addEventListener("change", updateContents);
-    }
-  </script>
 </SiteLayout>

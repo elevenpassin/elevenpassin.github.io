@@ -20,9 +20,8 @@ const groups = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
   .post-year h2 {
     margin: 0;
     padding-block-end: var(--site-space-2);
-    border-bottom: 1px solid var(--site-border);
-    color: var(--site-muted);
-    font-size: var(--site-type-small);
-    font-weight: 500;
+    border-bottom: 2px solid var(--site-text);
+    color: var(--site-accent);
+    font: 600 var(--site-type-small) / 1.5 var(--site-font-mono);
   }
 </style>

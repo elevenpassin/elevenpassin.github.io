@@ -20,7 +20,7 @@ const title = `Tagged “${tag}”`;
 
 <SiteLayout {title} section="writings">
   <main class="site-page">
-    <PageHeading {title} id={`tagged-${contentSlug(tag)}`} backHref="/tags/" backLabel="All tags" />
+    <PageHeading {title} id={`tagged-${contentSlug(tag)}`} pattern="dots" backHref="/tags/" backLabel="All tags" />
     <PostArchive {posts} />
   </main>
 </SiteLayout>

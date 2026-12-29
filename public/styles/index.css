@@ -1,110 +1,212 @@
-.home-shell h1,
-.home-shell h2,
-.home-shell h3,
-.home-shell p,
-.home-shell ul,
-.home-shell ol {
-  margin: 0;
-}
-
 .home-intro {
-  padding-block: 4.25rem 4.625rem;
+  display: grid;
+  grid-template-areas:
+    "title portrait"
+    "copy portrait";
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.63fr);
+  align-items: center;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.75rem, 5vw, 5rem);
 }
 
-.home-shell h1,
-.home-shell h2 {
-  font-family: var(--site-font-heading);
-  line-height: var(--site-leading-heading);
+.home-intro h1 {
+  grid-area: title;
+  align-self: end;
+  margin: 0;
+  font: 700 var(--site-type-hero) / 0.86 var(--site-font-heading);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
 }
 
-.home-shell h1 {
-  font-size: var(--site-type-hero);
-  font-weight: 750;
+.home-intro h1 span {
+  color: var(--site-accent);
+}
+
+.home-intro-copy {
+  grid-area: copy;
+  align-self: start;
 }
 
 .home-intro p {
-  max-inline-size: 70ch;
-  margin-block-start: var(--site-space-4);
+  max-inline-size: 41ch;
+  margin: var(--site-space-3) 0 0;
   color: var(--site-muted);
-  font-size: var(--site-type-lead);
 }
 
 .home-intro .home-lead {
-  max-inline-size: 55ch;
+  max-inline-size: 34ch;
+  margin-block-start: var(--site-space-8);
   color: var(--site-text);
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 580;
+  line-height: 1.35;
 }
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--site-space-3);
-  margin-block-start: 1.125rem;
+  align-items: center;
+  gap: var(--site-space-4) var(--site-space-6);
+  margin-block-start: var(--site-space-6);
+  font-size: var(--site-type-label);
+}
+
+.home-portrait {
+  --portrait-mat-width: clamp(1.375rem, 3vw, 2.25rem);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  grid-area: portrait;
+  width: min(100%, 22rem);
+  justify-self: end;
+  padding: 0 var(--portrait-mat-width) var(--portrait-mat-width) 0;
+  border-inline-end: 1px solid var(--site-accent);
+  border-block-end: 1px solid var(--site-accent);
+}
+
+.home-portrait::before {
+  /* Moroccan Flower by Tomislava Babić, Toptal Subtle Patterns, CC BY-SA 3.0. See /credits/. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  background: var(--site-accent-tint) url("/img/patterns/moroccan-flower.png") center / 20rem repeat;
+  background-color: color-mix(in srgb, var(--site-accent-tint), var(--site-accent) 25%);
+  background-blend-mode: multiply;
+}
+
+.home-portrait::after {
+  content: "";
+  position: absolute;
+  inset: -2rem -1rem -2rem clamp(-7rem, -7vw, -2rem);
+  z-index: -2;
+  background-image: var(--site-pattern-grid);
+  background-size: var(--site-pattern-grid-size);
+  mask-image: radial-gradient(ellipse 95% 82% at 72% 45%, #000 52%, transparent 92%);
+  pointer-events: none;
+}
+
+.home-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 1px solid var(--site-text);
 }
 
 .home-section {
-  padding-block: 1.625rem 3.5rem;
-  border-top: 1px solid var(--site-border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.85fr);
+  gap: var(--site-space-6) var(--site-space-8);
+  padding-block: var(--site-space-8) 3.25rem;
+  border-top: 2px solid var(--site-text);
 }
 
-.home-shell h2 {
-  font-size: 2rem;
-}
-
-.home-section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--site-space-2) var(--site-space-4);
+.home-section h2 {
+  margin: 0;
+  font: 700 var(--site-type-page-title) / 0.92 var(--site-font-heading);
+  letter-spacing: -0.015em;
 }
 
 .home-section-heading > a {
-  flex-shrink: 0;
-  font-size: var(--site-type-small);
+  margin-block-start: var(--site-space-3);
+  font: var(--site-type-caption) / 1.5 var(--site-font-mono);
 }
 
-.home-interests p {
-  color: var(--site-muted);
+.home-writing .post-previews > li:first-child {
+  padding-block-start: 0;
+}
+
+.home-section-heading {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-self: start;
+  align-content: center;
+  justify-items: start;
+  box-sizing: border-box;
+  min-block-size: 5.5rem;
+  padding: var(--site-space-2) var(--site-space-4);
+  border-inline-start: 2px solid var(--site-accent);
+}
+
+.home-section-heading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--site-pattern-dots);
+  background-size: var(--site-pattern-dots-size);
+  mask-image: linear-gradient(to right, transparent 25%, #000 75%);
 }
 
 .home-interests {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--site-space-4) var(--site-space-8);
-  margin-block-start: 0.875rem;
-  font-size: var(--site-type-label);
+  gap: var(--site-space-4) var(--site-space-6);
 }
 
 .home-interests h3 {
-  margin-block-end: var(--site-space-1);
-  font-size: var(--site-type-body);
-  font-weight: 650;
+  margin: 0 0 var(--site-space-2);
+  font: 650 var(--site-type-caption) / 1.35 var(--site-font-mono);
 }
 
-@media (max-width: 40rem) {
+.home-interests p {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: var(--site-type-label);
+}
+
+@media (max-width: 46rem) {
   .home-intro {
-    padding-block: var(--site-space-10);
+    grid-template-areas:
+      "title portrait"
+      "copy copy";
+    grid-template-columns: minmax(0, 1fr) clamp(6.75rem, 30vw, 9.5rem);
+    gap: var(--site-space-5) var(--site-space-3);
   }
 
-  .home-intro p {
-    font-size: var(--site-type-body);
+  .home-intro h1 {
+    align-self: center;
+    font-size: clamp(3.125rem, 10.5vw, 5rem);
+  }
+
+  .home-intro h1 span {
+    display: block;
   }
 
   .home-intro .home-lead {
-    line-height: 1.4;
+    margin-block-start: 0;
+  }
+
+  .home-portrait {
+    --portrait-mat-width: var(--site-space-2);
+    width: 100%;
+  }
+
+  .home-portrait::after {
+    inset: -0.75rem -0.5rem -0.75rem -0.5rem;
+    background-size: 24px 24px;
+  }
+
+  .home-portrait::before {
+    background-size: 11rem;
   }
 
   .home-section {
-    padding-block: 1.375rem var(--site-space-10);
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--site-space-6) var(--site-space-10);
   }
+}
 
-  .home-shell h2 {
-    font-size: var(--site-type-heading);
-  }
-
+@media (max-width: 33rem) {
   .home-interests {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-interests > div + div {
+    padding-block-start: var(--site-space-3);
+    border-top: 1px solid var(--site-border);
   }
 }

@@ -1836,6 +1836,7 @@ __metadata:
     parse-srcset: "npm:^1.0.2"
     parse5: "npm:^8.0.0"
     prismjs: "npm:^1.30.0"
+    sharp: "npm:^0.35.4"
   languageName: unknown
   linkType: soft
 

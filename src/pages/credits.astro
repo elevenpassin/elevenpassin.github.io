@@ -1,0 +1,67 @@
+---
+import PageHeading from "../components/PageHeading.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Asset credits">
+  <main class="site-page">
+    <PageHeading title="Asset credits" />
+    <dl class="asset-credits">
+      <dt>Moroccan Flower Pattern</dt>
+      <dd>
+        Tomislava Babić, via <a href="https://www.toptal.com/designers/subtlepatterns/moroccan-flower-pattern/">Toptal Subtle Patterns</a>.
+        The <a href="/img/patterns/moroccan-flower.png">original tile</a> is licensed under
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+        Displayed at a reduced scale and tinted with CSS around the homepage portrait.
+      </dd>
+      <dt>PatternCraft CSS patterns</dt>
+      <dd>
+        Megh Bari, <a href="https://patterncraft.fun/">PatternCraft</a>.
+        Diagonal Cross Grid surrounds the homepage portrait and appears on Writings. Dark Dot Matrix accents
+        Writing, Interests, Tags, and the article contents control. Circuit Board - Dark appears on Links,
+        and Diagonal Stripes run along the footer. The cross grid also appears in some generated article covers.
+        The patterns were adapted to the site palette and spacing.
+        <a href="/licenses/patterncraft.txt">MIT license and copyright notice</a>.
+      </dd>
+      <dt>Game Icons</dt>
+      <dd>
+        <a href="https://kenney.nl/assets/game-icons">Kenney Vleugels</a>.
+        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.
+        Displayed in the site colors using CSS masks.
+      </dd>
+      <dt>Barlow Condensed</dt>
+      <dd>
+        <a href="https://github.com/jpt/barlow">The Barlow Project Authors</a>, served by Google Fonts.
+        <a href="https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt">SIL Open Font License 1.1</a>.
+      </dd>
+      <dt>Bluesky and Reddit share icons</dt>
+      <dd>
+        From <a href="https://simpleicons.org/">Simple Icons</a>.
+        See the <a href="/img/share-icons/LICENSE.md">upstream license</a>.
+      </dd>
+      <dt>Source Sans 3</dt>
+      <dd>
+        <a href="https://github.com/adobe-fonts/source-sans">Adobe</a>, served by Google Fonts.
+        <a href="https://github.com/google/fonts/blob/main/ofl/sourcesans3/OFL.txt">SIL Open Font License 1.1</a>.
+      </dd>
+    </dl>
+  </main>
+</SiteLayout>
+
+<style>
+  .asset-credits {
+    max-inline-size: var(--site-measure);
+    margin: 0;
+  }
+
+  dt {
+    border-block-start: 1px solid var(--site-border);
+    padding-block-start: var(--site-space-4);
+    font: 700 var(--site-type-heading) / var(--site-leading-heading) var(--site-font-heading);
+  }
+
+  dd {
+    margin: var(--site-space-2) 0 var(--site-space-5);
+    color: var(--site-muted);
+  }
+</style>

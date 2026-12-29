@@ -1,18 +1,20 @@
 :root {
   color-scheme: light dark;
 
-  --site-background: var(--base-gray-50);
-  --site-text: var(--base-blue-900);
-  --site-muted: var(--base-gray-700);
-  --site-border: var(--base-gray-200);
-  --site-link: var(--base-blue-700);
-  --site-surface: var(--base-white);
-  --site-accent: var(--base-blue-750);
-  --site-on-accent: var(--base-white);
+  --site-background: var(--base-plum-50);
+  --site-text: var(--base-plum-950);
+  --site-muted: var(--base-plum-700);
+  --site-border: var(--base-plum-300);
+  --site-link: var(--base-rose-700);
+  --site-surface: var(--base-plum-25);
+  --site-accent: var(--base-rose-700);
+  --site-accent-tint: var(--base-rose-150);
+  --site-on-accent: var(--base-plum-25);
   --site-focus-color: var(--site-link);
 
-  --site-font-body: var(--base-font-family-system);
-  --site-font-heading: var(--base-font-family-raleway), var(--site-font-body);
+  --site-font-body: var(--base-font-family-source-sans), var(--base-font-family-system);
+  --site-font-heading: var(--base-font-family-condensed);
+  --site-font-mono: var(--base-font-family-mono);
   --site-type-caption: var(--base-font-size-13);
   --site-type-small: var(--base-font-size-14);
   --site-type-label: var(--base-font-size-15);
@@ -20,8 +22,8 @@
   --site-type-lead: var(--base-font-size-18);
   --site-type-subheading: var(--base-font-size-22);
   --site-type-heading: var(--base-font-size-26);
-  --site-type-page-title: clamp(var(--base-font-size-34), 4vw, var(--base-font-size-48));
-  --site-type-hero: clamp(var(--base-font-size-42), 5vw, var(--base-font-size-64));
+  --site-type-page-title: clamp(var(--base-font-size-44), 5vw, var(--base-font-size-64));
+  --site-type-hero: clamp(var(--base-font-size-60), 11vw, var(--base-font-size-144));
   --site-leading-heading: var(--base-line-height-115);
   --site-leading-body: var(--base-line-height-155);
   --site-leading-prose: var(--base-line-height-170);
@@ -34,7 +36,7 @@
   --site-space-6: var(--base-space-6);
   --site-space-8: var(--base-space-8);
   --site-space-10: var(--base-space-10);
-  --site-radius: var(--base-radius-8);
+  --site-radius: var(--base-radius-2);
   --site-width: var(--base-width-66);
   --site-measure: var(--base-width-72ch);
   --site-focus-width: var(--base-length-2px);
@@ -43,13 +45,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --site-background: var(--base-gray-950);
-    --site-text: var(--base-gray-100);
-    --site-muted: var(--base-gray-300);
-    --site-border: var(--base-gray-800);
-    --site-link: var(--base-blue-200);
-    --site-surface: var(--base-gray-900);
-    --site-accent: var(--base-blue-100);
-    --site-on-accent: var(--base-blue-950);
+    --site-background: var(--base-plum-975);
+    --site-text: var(--base-plum-100);
+    --site-muted: var(--base-plum-200);
+    --site-border: var(--base-plum-650);
+    --site-link: var(--base-rose-200);
+    --site-surface: var(--base-plum-900);
+    --site-accent: var(--base-rose-200);
+    --site-accent-tint: var(--base-rose-850);
+    --site-on-accent: var(--base-plum-975);
   }
 }

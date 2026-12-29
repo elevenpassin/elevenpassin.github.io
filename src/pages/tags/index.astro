@@ -9,7 +9,7 @@ const tags = postTags(await getPosts());
 
 <SiteLayout title="Tags" section="writings" styles={["/styles/tags.css"]}>
   <main class="site-page">
-    <PageHeading title="Tags" id="tags" backHref={navigation.writings.href} backLabel="All writings" />
+    <PageHeading title="Tags" id="tags" pattern="dots" backHref={navigation.writings.href} backLabel="All writings" />
     <ul class="tag-index">
       {tags.map((tag) => <li><a class="site-panel" href={tagPath(tag)}>{tag}</a></li>)}
     </ul>

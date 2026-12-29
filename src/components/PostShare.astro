@@ -1,0 +1,146 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  url: string;
+  contentWidth?: string;
+}
+
+const { title, url, contentWidth } = Astro.props;
+const blueskyTitle = Array.from(title).slice(0, Math.max(0, 298 - Array.from(url).length)).join("");
+const bluesky = new URL("https://bsky.app/intent/compose");
+bluesky.searchParams.set("text", blueskyTitle ? `${blueskyTitle}\n\n${url}` : url);
+const reddit = new URL("https://www.reddit.com/submit");
+reddit.searchParams.set("url", url);
+reddit.searchParams.set("title", title);
+const email = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`;
+---
+
+<section class:list={["post-share", contentWidth]} aria-labelledby="share-post-title" data-post-share>
+  <h2 id="share-post-title">Share this post</h2>
+  <div class="share-actions">
+    <a href={bluesky.href}><Icon name="bluesky" /> Bluesky</a>
+    <a href={reddit.href}><Icon name="reddit" /> Reddit</a>
+    <a href={email}><Icon name="mail" /> Email</a>
+    <button type="button" data-copy-link hidden><Icon name="link" /> Copy link</button>
+  </div>
+  <details data-manual-link>
+    <summary>Copy link</summary>
+    <label>Article URL <input type="url" value={url} readonly /></label>
+  </details>
+  <p class="share-feedback" role="status"></p>
+</section>
+
+<script>
+  for (const section of document.querySelectorAll("[data-post-share]")) {
+    const button = section.querySelector("[data-copy-link]");
+    const manual = section.querySelector("[data-manual-link]");
+    const input = manual?.querySelector("input");
+    const feedback = section.querySelector("[role=status]");
+
+    if (!(button instanceof HTMLButtonElement) || !(manual instanceof HTMLDetailsElement) || !input || !feedback || !navigator.clipboard?.writeText) {
+      continue;
+    }
+
+    button.hidden = false;
+    manual.hidden = true;
+    button.addEventListener("click", async () => {
+      feedback.textContent = "";
+      try {
+        await navigator.clipboard.writeText(input.value);
+        feedback.textContent = "Link copied.";
+      } catch {
+        manual.hidden = false;
+        manual.open = true;
+        input.focus();
+        input.select();
+        feedback.textContent = "Select and copy the article URL.";
+      }
+    });
+  }
+</script>
+
+<style>
+  .post-share {
+    padding-block: var(--site-space-5) var(--site-space-8);
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  h2 {
+    margin: 0 0 var(--site-space-3);
+    font: 700 var(--site-type-heading) / var(--site-leading-heading) var(--site-font-heading);
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--site-space-2);
+  }
+
+  .share-actions :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--site-space-2);
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    padding: var(--site-space-2) var(--site-space-3);
+    border: 1px solid var(--site-border);
+    border-radius: var(--site-radius);
+    background: var(--site-surface);
+    color: var(--site-link);
+    font: inherit;
+    text-decoration: none;
+  }
+
+  .share-actions button[hidden] {
+    display: none;
+  }
+
+  .share-actions :is(a, button):hover {
+    text-decoration: underline;
+  }
+
+  button, summary {
+    cursor: pointer;
+  }
+
+  button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: var(--site-focus-width) solid var(--site-focus-color);
+    outline-offset: var(--site-focus-offset);
+  }
+
+  details:not([hidden]) {
+    margin-block-start: var(--site-space-3);
+  }
+
+  input {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 34rem);
+    padding: var(--site-space-2);
+    border: 1px solid var(--site-border);
+    background: var(--site-surface);
+    color: var(--site-text);
+  }
+
+  .share-feedback {
+    margin: var(--site-space-2) 0 0;
+    color: var(--site-muted);
+  }
+
+  .share-feedback:empty {
+    margin: 0;
+  }
+
+  @media (max-width: 32rem) {
+    .share-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .share-actions :is(a, button) {
+      justify-content: center;
+    }
+  }
+</style>

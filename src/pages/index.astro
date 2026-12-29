@@ -1,5 +1,6 @@
 ---
 import ActionLink from "../components/ActionLink.astro";
+import Icon from "../components/Icon.astro";
 import PostPreviews from "../components/PostPreviews.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { navigation } from "../lib/navigation.js";
@@ -11,25 +12,32 @@ const posts = (await getPosts({ includeDrafts: false })).slice(0, 2);
 <SiteLayout section="home" shellClass="home-shell" styles={["/styles/index.css"]}>
   <main>
     <section class="home-intro" aria-labelledby="alice-kile">
-      <h1 id="alice-kile">Hi, I’m Alice.</h1>
-      <p class="home-lead">Full-stack developer with experience in ecommerce and design systems.</p>
-      <p>I believe in bringing business, user experience, and technology together to build successful software.</p>
-      <div class="home-actions">
-        <ActionLink href={navigation.writings.href} variant="primary" icon="→">Read my writings</ActionLink>
-        <ActionLink href="/docs/resume.pdf" icon="↗">Résumé (PDF)</ActionLink>
+      <h1 id="alice-kile">Alice <span>Kile</span></h1>
+      <div class="home-portrait">
+        <img src="/img/alice.png" width="500" height="500" alt="Portrait of Alice Kile" fetchpriority="high" />
+      </div>
+      <div class="home-intro-copy">
+        <p class="home-lead">I’m a full-stack developer working across ecommerce and design systems.</p>
+        <p>I care about how business, user experience, and technology fit together to make software work better.</p>
+        <div class="home-actions">
+          <ActionLink href={navigation.writings.href} variant="primary" icon="forward">Read my writing</ActionLink>
+          <a href="/docs/resume.pdf">Résumé (PDF)</a>
+        </div>
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="latest-writings">
+    {posts.length > 0 && <section class="home-section home-writing" aria-labelledby="latest-writings">
       <div class="home-section-heading">
-        <h2 id="latest-writings">Latest writings</h2>
-        <a href={navigation.writings.href} aria-label="See all writings">See all <span aria-hidden="true">→</span></a>
+        <h2 id="latest-writings">Writing</h2>
+        <a href={navigation.writings.href}>Full archive <Icon name="forward" /></a>
       </div>
-      {posts.length > 0 && <PostPreviews posts={posts} />}
-    </section>
+      <PostPreviews posts={posts} />
+    </section>}
 
     <section class="home-section" aria-labelledby="interests">
-      <h2 id="interests">Interests</h2>
+      <div class="home-section-heading">
+        <h2 id="interests">Interests</h2>
+      </div>
       <div class="home-interests">
         <div>
           <h3>Web &amp; design</h3>

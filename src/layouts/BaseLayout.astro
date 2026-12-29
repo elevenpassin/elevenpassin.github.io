@@ -12,8 +12,9 @@ const { title, styles = [] } = Astro.props;
     <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
     {styles.map((href) => <link href={href} rel="stylesheet" />)}
+    <slot name="head" />
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-E1E07YLH8W"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];

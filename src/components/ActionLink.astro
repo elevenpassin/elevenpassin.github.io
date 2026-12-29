@@ -1,21 +1,23 @@
 ---
+import Icon from "./Icon.astro";
+
 const { href, variant = "secondary", icon } = Astro.props;
 ---
 
 <a href={href} class:list={["action-link", { "action-link-primary": variant === "primary" }]}>
   <slot />
-  {icon && <span aria-hidden="true">{icon}</span>}
+  {icon && <Icon name={icon} />}
 </a>
 
 <style>
   a.action-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.3em;
+    gap: 0.75em;
     box-sizing: border-box;
-    min-block-size: 3rem;
-    padding: var(--site-space-2) 1.625rem;
-    border: 1px solid var(--site-border);
+    min-block-size: 2.75rem;
+    padding: var(--site-space-2) var(--site-space-4);
+    border: 1px solid var(--site-text);
     border-radius: var(--site-radius);
     background: var(--site-surface);
     color: var(--site-text);
@@ -36,11 +38,5 @@ const { href, variant = "secondary", icon } = Astro.props;
 
   a.action-link:focus-visible {
     outline-color: var(--site-focus-color);
-  }
-
-  @media (max-width: 40rem) {
-    a.action-link {
-      padding-inline: var(--site-space-4);
-    }
   }
 </style>
